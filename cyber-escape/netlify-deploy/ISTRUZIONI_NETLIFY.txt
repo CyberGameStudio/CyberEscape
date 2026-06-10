@@ -1,0 +1,24 @@
+CYBER ESCAPE BETA 6.1 - PUBBLICAZIONE NETLIFY / IOS PWA
+
+Metodo piu' semplice:
+
+1. Vai su https://app.netlify.com/drop
+2. Accedi o crea un account Netlify.
+3. Trascina direttamente la cartella "netlify-deploy" nella pagina.
+4. Netlify crea un link pubblico.
+5. Apri quel link su iPhone con Safari.
+6. Tocca Condividi > Aggiungi alla schermata Home.
+7. Ora Cyber Escape parte come una piccola app installata.
+
+Il sito pubblicato apre index.html automaticamente.
+
+Contenuto:
+- Cyber Escape Beta 6.1
+- 5 citta'
+- 50 livelli
+- modalita' Arcade con citta' da sbloccare
+- modalita' Survival segnata come in sviluppo
+- supporto PWA installabile su iPhone/Android
+
+Se vuoi cambiare il nome del sito:
+Site settings > Site details > Change site name

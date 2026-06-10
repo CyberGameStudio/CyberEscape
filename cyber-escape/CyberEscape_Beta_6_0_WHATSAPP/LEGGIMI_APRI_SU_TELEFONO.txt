@@ -1,0 +1,23 @@
+CYBER ESCAPE BETA 6.0 - TESTER MOBILE
+
+WhatsApp spesso non apre i file HTML come vere pagine web.
+Se il gioco si vede male o non parte, non e' un problema del gioco:
+e' il visualizzatore interno di WhatsApp.
+
+ANDROID
+1. Scarica lo ZIP.
+2. Estrai lo ZIP.
+3. Apri index.html con Chrome.
+
+IPHONE
+1. Salva lo ZIP su File.
+2. Tocca lo ZIP per estrarlo.
+3. Apri index.html con Safari.
+
+Se il telefono mostra solo testo o una pagina rotta, usa "Apri con"
+e scegli Chrome o Safari.
+
+Versione inclusa:
+- 5 citta'
+- 50 livelli
+- selezione diretta dei livelli per test

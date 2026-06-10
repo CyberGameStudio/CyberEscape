@@ -1,0 +1,157 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>CyberEscape Beta 6.1</title><meta name="theme-color" content="#050505"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CyberEscape"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><style>
+:root{--y:#fcee0a;--c:#00f0ff;--p:#ff2bd6;--g:#00ff66;--r:#ff315a;--v:#b66cff}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 20%,rgba(252,238,10,.15),transparent 25%),radial-gradient(circle at 80% 30%,rgba(0,240,255,.13),transparent 28%),linear-gradient(#050505,#090909 70%,#020202);color:#fff;font-family:Arial,sans-serif}body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(252,238,10,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.splash{position:fixed;inset:0;z-index:99;background:#050505;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:fade .7s forwards 3s}.splash h1{color:var(--y);font-size:44px;letter-spacing:5px;text-shadow:3px 3px 0 var(--p),0 0 24px var(--y);animation:g .16s infinite alternate}.splash p{color:var(--c);letter-spacing:3px}@keyframes fade{to{opacity:0;visibility:hidden}}@keyframes g{from{transform:translateX(-1px)}to{transform:translateX(2px)}}
+.screen{width:min(96vw,720px);min-height:100vh;margin:auto;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:center}.hidden{display:none!important}.logo{font-size:36px;font-weight:900;letter-spacing:3px;color:var(--y);text-shadow:3px 3px 0 rgba(255,43,214,.5),0 0 18px var(--y)}#game .logo{font-size:24px}.sub{color:var(--c);letter-spacing:2px;font-size:12px;margin:6px 0 10px}.btn{border:0;background:var(--y);color:#050505;font-weight:900;padding:12px 15px;margin:5px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}.dark{background:#151515!important;color:white!important;border:1px solid var(--y)!important}.lock{background:#222!important;color:#777!important}.chapterBtn{width:min(94vw,520px);display:block;margin:8px auto;text-align:left}
+.infoBtn{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:#151515;color:var(--y);border:1px solid var(--y);font-weight:900;font-size:22px}.intro{display:none;border:1px solid rgba(0,240,255,.45);background:rgba(5,5,5,.82);padding:14px;margin:8px auto 14px;max-width:560px;text-align:left;line-height:1.45;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}.intro.show{display:block}.intro strong{color:var(--g)}.modeBtn{width:min(94vw,520px);display:block;margin:9px auto;text-align:left}.modeBtn span{display:block;color:#050505;font-size:11px;margin-top:4px}.dark.modeBtn span{color:#aaa}
+.switchWrap{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px}.switch{width:58px;height:30px;border-radius:20px;background:#222;border:1px solid var(--c);position:relative}.switch:before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;left:3px;top:2px;background:#777;transition:.2s}.switch.on:before{left:29px;background:var(--y);box-shadow:0 0 12px var(--y)}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px auto 6px;max-width:520px;width:100%}.card{background:var(--y);color:#050505;padding:6px;font-weight:900;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}.lab{font-size:9px;opacity:.7}.val{font-size:18px}.goal{color:var(--g);font-weight:900;font-size:12px;text-shadow:0 0 10px var(--g);margin:3px}
+.board{display:grid;justify-content:center;gap:7px;margin:8px auto;transform:scale(1.04);transform-origin:center}.cell{width:53px;height:53px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;clip-path:polygon(13% 0,100% 0,100% 87%,87% 100%,0 100%,0 13%);background:linear-gradient(145deg,#1b1b1b,#070707);border:1px solid rgba(252,238,10,.38);box-shadow:inset 0 -7px 0 rgba(0,0,0,.42)}.valid{border-color:rgba(252,238,10,.5)}.press{animation:press .42s cubic-bezier(.2,1.7,.4,1);box-shadow:0 0 34px var(--y),0 0 60px rgba(252,238,10,.55),inset 0 -2px 0 rgba(0,0,0,.7)!important}@keyframes press{22%{transform:translateY(11px) scale(.88);filter:brightness(2.4)}48%{transform:translateY(-3px) scale(1.04);filter:brightness(1.7)}}
+.wall{background:repeating-linear-gradient(135deg,#321010,#321010 8px,#0b0505 8px,#0b0505 16px);border-color:var(--r);color:var(--r)}.core{background:radial-gradient(circle,var(--p),#620046 70%,#140010);box-shadow:0 0 25px var(--p);font-size:10px;font-weight:900;animation:core 1s infinite alternate}@keyframes core{to{transform:scale(1.05);filter:brightness(1.4)}}.dead{background:#050505;border-color:#333;animation:collapse .38s ease-out}.dead:before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 48%,rgba(255,49,90,.55) 49%,rgba(255,49,90,.55) 51%,transparent 52%)}@keyframes collapse{0%{background:var(--y);box-shadow:0 0 35px var(--y)}45%{background:var(--p);transform:scale(.92)}}.energy{background:radial-gradient(circle,var(--g),#064d25);box-shadow:0 0 18px var(--g);color:#031;font-size:23px}.trap{background:radial-gradient(circle,var(--r),#45000c);box-shadow:0 0 18px var(--r);font-size:22px}.block{background:linear-gradient(145deg,#1b2740,#080b12);border-color:var(--c);color:var(--c);box-shadow:0 0 16px rgba(0,240,255,.65),inset 0 -7px 0 rgba(0,0,0,.42)}.portal{background:radial-gradient(circle,var(--v),#260044);border-color:var(--v);color:white;box-shadow:0 0 20px var(--v);font-weight:900}.gate{background:linear-gradient(145deg,#261a06,#070402);border-color:var(--y);color:var(--y);box-shadow:0 0 14px rgba(252,238,10,.45),inset 0 -7px 0 rgba(0,0,0,.42);font-weight:900}
+.virusCell{background:radial-gradient(circle at 40% 30%,#0ff,#0058ff 63%,#020915);border-color:var(--c);box-shadow:0 0 28px var(--c),inset 0 -7px 0 rgba(0,0,0,.35)}.orb{width:30px;height:30px;position:relative;filter:drop-shadow(0 0 9px var(--c));animation:float 1.4s infinite alternate}@keyframes float{to{transform:translateY(-3px)}}.orb .co{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,#8ff 25%,var(--c) 60%,#006eff);box-shadow:0 0 18px var(--c)}.orb .ra{position:absolute;inset:0;border:2px solid var(--y);border-left-color:transparent;border-radius:50%;animation:sp 1.8s linear infinite}.orb .rb{position:absolute;inset:3px;border:2px solid var(--p);border-right-color:transparent;border-radius:50%;animation:sp 1.1s linear infinite reverse}.orb .sh{position:absolute;width:7px;height:7px;border-radius:50%;background:white;left:8px;top:7px}@keyframes sp{to{transform:rotate(360deg)}}.msg{min-height:34px;color:var(--c);font-size:13px;font-weight:900;text-shadow:0 0 12px var(--c);display:flex;align-items:center;justify-content:center}.small{font-size:11px;color:#bbb;margin-top:6px}.win{color:var(--g);font-size:32px;font-weight:900;text-shadow:0 0 18px var(--g);line-height:1.25}.score{color:var(--y);font-weight:900}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.box{max-width:460px;width:100%;border:1px solid var(--y);background:#090909;padding:18px;box-shadow:0 0 28px rgba(252,238,10,.18);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}.box h2{color:var(--y)}.visual{display:grid;grid-template-columns:repeat(3,54px);gap:8px;justify-content:center;margin:14px}.vcell{width:54px;height:54px;display:flex;align-items:center;justify-content:center;clip-path:polygon(13% 0,100% 0,100% 87%,87% 100%,0 100%,0 13%);background:#111;border:1px solid var(--y)}.vV{background:radial-gradient(circle,var(--c),#004cff)}.vC{background:radial-gradient(circle,var(--p),#620046);font-size:11px;font-weight:900}.vD{background:#050505}.vD:after{content:"╲";color:var(--r);font-size:30px}.vE{background:radial-gradient(circle,var(--g),#064d25);font-size:24px}.vT{background:radial-gradient(circle,var(--r),#45000c);font-size:24px}
+@media(max-width:390px){.cell{width:45px;height:45px}.board{gap:5px;transform:scale(1.02)}.logo{font-size:28px}}
+
+/* CyberGames Studio startup intro */
+.cgIntro{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:#02040a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  animation:cgHide .55s ease forwards;
+  animation-delay:3.05s;
+}
+.cgIntroGrid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,246,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,246,255,.08) 1px, transparent 1px);
+  background-size:42px 42px;
+  opacity:.28;
+  transform:perspective(500px) rotateX(60deg) translateY(120px);
+  transform-origin:bottom;
+  animation:cgGridMove 4s linear infinite;
+}
+.cgIntroScan{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,transparent,transparent 48%,rgba(0,246,255,.08) 50%,transparent 52%,transparent);
+  background-size:100% 6px;
+  opacity:.35;
+}
+.cgIntroLogoBox{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  width:min(88vw,980px);
+  opacity:0;
+  animation:cgLogoIn .55s ease-out .25s forwards, cgLogoOut .55s ease-in 2.45s forwards;
+}
+.cgIntroLogoImg{
+  display:block;
+  width:100%;
+  max-height:62vh;
+  object-fit:contain;
+  filter:drop-shadow(0 0 18px rgba(0,246,255,.55)) drop-shadow(0 0 24px rgba(255,43,214,.35));
+  animation:cgGlitch 1.1s steps(2,end) infinite;
+}
+.cgIntroBoot{
+  margin-top:.7rem;
+  font-family:monospace;
+  color:rgba(255,255,255,.78);
+  font-size:.95rem;
+  letter-spacing:.08em;
+  opacity:0;
+  animation:cgBootIn .3s linear 1.45s forwards;
+}
+@keyframes cgHide{to{opacity:0;visibility:hidden}}
+@keyframes cgGridMove{from{background-position:0 0}to{background-position:0 42px}}
+@keyframes cgLogoIn{from{opacity:0;transform:scale(.92);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes cgLogoOut{to{opacity:0;transform:scale(1.08);filter:blur(8px)}}
+@keyframes cgBootIn{to{opacity:1}}
+@keyframes cgGlitch{
+  0%,86%,100%{transform:translate(0)}
+  88%{transform:translate(3px,-1px) skewX(4deg)}
+  90%{transform:translate(-3px,1px) skewX(-4deg)}
+  92%{transform:translate(2px,0)}
+}
+
+</style></head><body>
+<div class="cgIntro" onclick="try{startMusic&&startMusic()}catch(e){}">
+  <div class="cgIntroGrid"></div>
+  <div class="cgIntroScan"></div>
+  <div class="cgIntroLogoBox">
+    <img class="cgIntroLogoImg" src="assets/brand/cybergames-studio.jpg" alt="Cyber Games Studio">
+    <div class="cgIntroBoot">&gt; LOADING CYBERESCAPE...</div>
+  </div>
+</div>
+
+<div id="menu" class="screen"><button class="infoBtn" onclick="toggleInfo()">i</button><div class="logo">CYBERESCAPE</div><div class="sub">VX-01 // INFILTRA LE RETI GLOBALI</div><div id="infoPanel" class="intro">Sei <strong>VX-01</strong>, una sfera-virus digitale. Muoviti in qualunque direzione tra i nodi della rete, anche in diagonale. Ogni nodo lasciato collassa. Per hackerare una città devi raggiungere il <strong>CORE</strong> quando il valore è <strong>00</strong>.<br><br>⚡ energia · ⇄/⇅ blocchi mobili · ▣ firewall · P teletrasporto</div><div class="switchWrap"><span>Audio</span><div id="musicSwitch" class="switch on" onclick="toggleMusic()"></div></div><div id="modePanel"><p>Modalità:</p><button class="btn modeBtn" onclick="showArcade()">ARCADE<span>Hackerare le città una rete alla volta</span></button><button class="btn dark modeBtn" onclick="showSurvivalSoon()">SURVIVAL<span>In sviluppo</span></button></div><div id="arcadePanel" class="hidden"><p>Arcade // scegli una città:</p><div id="chapterButtons"></div><button class="btn dark" onclick="showModes()">INDIETRO</button><button class="btn dark" onclick="resetSave()">RESET PROGRESSI</button></div></div>
+<div id="game" class="screen hidden"><div class="logo">CYBERESCAPE</div><div class="sub" id="cityName"></div><div class="hud"><div class="card"><div class="lab">LEVEL</div><div class="val" id="levelTxt">01</div></div><div class="card"><div class="lab">ARRIVA CON</div><div class="val" id="energyTxt">00</div></div><div class="card"><div class="lab">TIME</div><div class="val" id="timeTxt">0s</div></div></div><div class="goal">Obiettivo: tocca il CORE quando il numero è 00</div><div id="board" class="board"></div><div id="msg" class="msg"></div><button class="btn" onclick="restart()">RESTART</button><button class="btn dark" onclick="showMenu()">MENU</button><div class="small">Il tempo del capitolo continua anche se fallisci.</div></div>
+<div id="complete" class="screen hidden"><div class="win">COMPLIMENTI<br>RETE VIOLATA</div><h2 id="completeCity"></h2><p id="stats"></p><button class="btn" id="continueBtn" onclick="continueNext()">CONTINUA</button><button class="btn dark" onclick="showMenu()">MENU</button></div>
+<div id="tutorial" class="overlay"><div class="box"><h2 id="tTitle">OBIETTIVO</h2><div id="tVisual" class="visual"></div><p id="tText"></p><p id="tDots"></p><button class="btn" onclick="nextTutorial()">AVANTI</button><button class="btn dark" onclick="skipTutorial()">SALTA</button></div></div>
+<script>
+const chapters=[{"name":"TOKYO","note":"BASE NETWORK","levels":[{"e":3,"g":["..V.","....","..C.","#.##"]},{"e":4,"g":["C#V.","#.#.","#..#","##.."]},{"e":5,"g":["#.V.#","...#.","...##",".C..#"]},{"e":4,"g":[".....",".....","E.V..","....#",".C..#"]},{"e":5,"g":["E...#","C.##.","..#.#","....#","V.#.#"]},{"e":6,"g":["##....","##....","#.#.CE","##.#.V","##...#"]},{"e":7,"g":["####.#","...C..","#.....","...#..",".V...#","..E##."]},{"e":8,"g":["##.C#.",".....#",".V....","#..E..","##...#","......"]},{"e":7,"g":["#..#...","##..###","..V.#.#","..E...#","..E.#..","...C.##"]},{"e":8,"g":["###...#","#.#....",".###..E","#.#.#VE",".C..#..",".#.....","##.#.#."]}]},{"name":"SEOUL","note":"FIREWALL GRID","levels":[{"e":5,"g":[".....","#....","#..VE","C#...","#.#.."]},{"e":6,"g":["#..E#","V..C.",".....","..#..",".##.#"]},{"e":5,"g":[".#.C..","###.EE","##....","#....V","#....#"]},{"e":6,"g":[".V###.",".....#","EE...#","..##.#","..C..#","....#."]},{"e":7,"g":["#V.E..","#....E","..#.##","C##...","..##.#","#..#.."]},{"e":8,"g":["#.##...","..#.#..",".EE.#..","...V.##",".#.C#.#","#....##"]},{"e":9,"g":["..#.EV.",".....##","##...##","#.#.#.#","...#EC#","#..#...","#####.."]},{"e":10,"g":[".#.##.#","VB#....","..#..#.","#E...##","...E.##","......#","..C#..#"]},{"e":11,"g":["##..##B#","#.#...#.","##.#C...","##...#E.","..V..#E#","...##...",".###.#.#"]},{"e":10,"g":[".E#Y.#V.","...E..#.",".E...#..","..#..##B","C#...###","###..###","..###.##",".##.####"]}]},{"name":"SINGAPORE","note":"SHIFT BLOCKS","levels":[{"e":7,"g":["B##.V.","......","#.....",".#....","#EC.##"]},{"e":8,"g":["..C.##",".E#..#","##..#.","B..#..",".V....","...###"]},{"e":7,"g":[".#...C",".V....","E....#",".E#.##","...B..","###.##"]},{"e":8,"g":[".E.#YC.",".....E.","....##.","V..#...",".#.#.##","B.#####"]},{"e":9,"g":["##..Y#.","....###","..#.C##","V#.#.#.",".#.B...","#E#..E#",".###..#"]},{"e":10,"g":["...#.##","CE#####",".E.####","..####.","#...#B#",".....Y.","...#.V."]},{"e":11,"g":[".#.V....","..E..E..",".##.##..","#...#..C","#...##.#","##.#....","..#.BY.B"]},{"e":10,"g":["....E.Y#",".....###","..#E....","##E.V.B#","......B#",".#..####","#..#..##",".#.C#.#."]},{"e":11,"g":["###C..B#",".B......","###.#..#",".#..E...",".Y..#..E","##....#E","#####Y..","#####..V"]},{"e":12,"g":["Y.C...##.","#E.E..#.#","..E...###","....#B.#.","..#..##.#","#..V#.###","B#.#..#.#","..#.Y.#.#"]}]},{"name":"BERLIN","note":"RELAY PORTALS","levels":[{"e":8,"g":["###.##","#...P.",".C..##",".#...#","PEV#..","...###"]},{"e":9,"g":["......","###C.E","...P.#","#.....","#...##","#V.P.#"]},{"e":10,"g":[".##....",".#..V#.","#P...#.","#E..B.#",".....#.","##.PC.#"]},{"e":9,"g":["V...#.P",".E.E...","#.#C#..",".#P####","...####","##.B###","##..#.#"]},{"e":10,"g":["V.#C..#","#......","#B..#.E",".E.#P..",".P###..","..#..#.","#.#.#.."]},{"e":11,"g":["Y#..P...","#..#...#","##.#.#.#","P.C....B","......##","EE....##",".V.#####"]},{"e":12,"g":[".P...#E.","..V....C","....P.##","E#Y..B.#",".#.#.###","##..####","####.#.#","########"]},{"e":11,"g":["..E.E..#",".VE.#..P","B.P##.#.","....##.#",".###.Y##",".....###","...C####","#...####"]},{"e":12,"g":["#.#.#.###","##.##B.#.",".P###.###","..#Y##E..","..###..P.",".C.#...#.",".E#.B#.VE","....##..."]},{"e":13,"g":["EE.V.####","...##.#.#","..#C..E##",".P.###...","#........","#####.B.P","######...","B.###.#Y.",".####..##"]}]},{"name":"HONG KONG","note":"WORLD CORE","levels":[{"e":9,"g":["#..#..P","..C..E.","V##...#","B....##","#..#...","E#P..##",".....##"]},{"e":10,"g":["#.....#",".P.E#..","..E#.C#","B....#.",".#.##..","V...###","..#.P##"]},{"e":11,"g":["#.#...#.","#C....#.","###.....","..B.VP#.",".###E...",".P..E###",".....Y.."]},{"e":12,"g":["##.###Y#","######.#","###..P..","#.B#.#..","#.##..E.",".P#.....","..EC..V.",".##....."]},{"e":11,"g":["..#.B#V.","...EP...",".#E..#..","C.E.....","Y#..#.#.","...#...P","####..##",".#######"]},{"e":12,"g":["#B##...#.","##.#B....","####YP#..","#####...E","#######.C","##..V.E.#","###..E..P","#####...#"]},{"e":13,"g":["###...E.V",".#E#...#.",".P####B.#",".....####","#.#...##.","E......##","C#......#","...P##..#",".Y.##B#.#"]},{"e":14,"g":["B..###..#","....#E.##",".......VY","##PE..###","#..####B.","Y#.#...P.","####....#","##.E....#",".###C..##"]},{"e":15,"g":["#.#.##.#P.","Y####.#BE.","#####.#...","#.#C.#...#","#B..##....","##E.##..##",".....VY###",".##.PE..##","#.##...###"]},{"e":14,"g":[".......###",".PC..Y.##.","E#EY#..###","#....#.##B",".#.#..#B.#","##.##E#.##",".#B#E...##","#....#....","#.#P......","#.##V..###"]}]}];
+let unlocked=+(localStorage.ce_unlocked||1),ch=0,lv=0,p,c,en=0,dead=new Set(),over=false,last=null,chapterStart=0,timer=null,totalTime=0,gain=0,traps=0,lastChapter=0,blocks=[],portals=[];
+const menu=document.getElementById("menu"),game=document.getElementById("game"),complete=document.getElementById("complete"),board=document.getElementById("board"),msg=document.getElementById("msg");
+function pad(n){return String(n).padStart(2,"0")}function toggleInfo(){infoPanel.classList.toggle("show")}
+let musicOn=true,musicTimer=null,musicStep=0;const bass=[110,110,146,110,165,146,110,82],lead=[440,0,523,0,659,523,440,0,392,0,440,0,523,0,392,0];
+function ctx(){if(!window.ac)window.ac=new(window.AudioContext||window.webkitAudioContext)();return window.ac}
+function tone(f,d=.08,v=.025,t="square"){if(!f||!musicOn)return;try{let a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function tick(){if(!musicOn)return;tone(bass[musicStep%bass.length],.12,.055);tone(lead[musicStep%lead.length],.09,.04,"triangle");musicStep++}
+function startMusic(){if(musicTimer)return;musicOn=true;musicSwitch.classList.add("on");tick();musicTimer=setInterval(tick,180)}function stopMusic(){musicOn=false;musicSwitch.classList.remove("on");clearInterval(musicTimer);musicTimer=null}function toggleMusic(){musicOn?stopMusic():startMusic()}
+function showModes(){arcadePanel.classList.add("hidden");modePanel.classList.remove("hidden")}
+function showArcade(){modePanel.classList.add("hidden");arcadePanel.classList.remove("hidden");drawMenu()}
+function showSurvivalSoon(){msg.textContent="";alert("Survival sarà sviluppata nella prossima fase.")}
+function drawMenu(){chapterButtons.innerHTML="";chapters.forEach((x,i)=>{let b=document.createElement("button");b.className="btn chapterBtn"+(i>=unlocked?" lock":"");b.textContent=x.name+" - "+x.note+(i>=unlocked?" 🔒":"");b.disabled=i>=unlocked;b.onclick=()=>startChapter(i);chapterButtons.appendChild(b)})}
+let ts=0,slides=[["OBIETTIVO",["V",".","C"],"Hackerare la città: attraversa la rete e raggiungi il CORE con valore esatto 00."],["MOVIMENTO",["V",".","C"],"Puoi muoverti in ogni direzione tra i nodi vicini, anche in diagonale."],["COLLASSO",["D","V","C"],"Ogni nodo lasciato collassa: tornare indietro quasi sempre distrugge il piano."],["RETE",["E","P","C"],"⚡ aggiunge energia. P teletrasporta VX-01. I firewall ▣ e i blocchi mobili chiudono la rete."]];
+function showTutorial(){ts=0;tutorial.classList.add("show");renderT()}function renderT(){let s=slides[ts];tTitle.textContent=s[0];tText.textContent=s[2];tDots.textContent=slides.map((_,i)=>i==ts?"●":"○").join(" ");tVisual.innerHTML="";s[1].forEach(v=>{let d=document.createElement("div");d.className="vcell";if(v=="V"){d.classList.add("vV");d.textContent="VX"}if(v=="C"){d.classList.add("vC");d.textContent="CORE"}if(v=="D")d.classList.add("vD");if(v=="E"){d.classList.add("vE");d.textContent="⚡"}if(v=="T"){d.classList.add("vT");d.textContent="☠"}tVisual.appendChild(d)})}
+function nextTutorial(){ts++;if(ts>=slides.length)skipTutorial();else renderT()}function skipTutorial(){tutorial.classList.remove("show");game.classList.remove("hidden");chapterStart=Date.now();load()}
+function startChapter(i){startMusic();ch=i;lv=0;totalTime=0;gain=0;traps=0;menu.classList.add("hidden");complete.classList.add("hidden");if(ch===0&&lv===0)showTutorial();else{game.classList.remove("hidden");chapterStart=Date.now();load()}}
+function showMenu(){clearInterval(timer);game.classList.add("hidden");complete.classList.add("hidden");menu.classList.remove("hidden");showModes()}
+function load(){clearInterval(timer);dead=new Set();over=false;last=null;blocks=[];portals=[];let L=chapters[ch].levels[lv];en=L.e;msg.textContent="";for(let y=0;y<L.g.length;y++)for(let x=0;x<L.g[y].length;x++){if(L.g[y][x]=="V")p={x,y};if(L.g[y][x]=="C")c={x,y};if(L.g[y][x]=="B")blocks.push({x,y,dir:1,axis:"x"});if(L.g[y][x]=="Y")blocks.push({x,y,dir:1,axis:"y"});if(L.g[y][x]=="P")portals.push({x,y})}timer=setInterval(()=>timeTxt.textContent=Math.floor((Date.now()-chapterStart)/1000)+"s",250);draw()}
+function valid(x,y){let L=chapters[ch].levels[lv],k=x+","+y,t=L.g[y]&&L.g[y][x];if(!L.g[y]||t===undefined)return false;return Math.max(Math.abs(x-p.x),Math.abs(y-p.y))==1&&!(x==p.x&&y==p.y)&&t!="#"&&!dead.has(k)&&!blocks.some(b=>b.x==x&&b.y==y)}
+function hasMoves(){let L=chapters[ch].levels[lv];for(let y=0;y<L.g.length;y++)for(let x=0;x<L.g[y].length;x++)if(valid(x,y))return true;return false}
+function draw(){let L=chapters[ch].levels[lv];cityName.textContent=chapters[ch].name+" // "+chapters[ch].note;levelTxt.textContent=pad(lv+1);energyTxt.textContent=pad(en);board.innerHTML="";board.style.gridTemplateColumns=`repeat(${L.g[0].length},53px)`;for(let y=0;y<L.g.length;y++)for(let x=0;x<L.g[y].length;x++){let d=document.createElement("div"),t=L.g[y][x],k=x+","+y,b=blocks.find(b=>b.x==x&&b.y==y);d.className="cell";d.onclick=()=>tap(x,y);if(k==last)d.classList.add("press");if(dead.has(k))d.classList.add("dead");else if(b){d.classList.add("block");d.textContent=b.axis=="y"?"⇅":"⇄"}else if(t=="#"){d.classList.add("wall");d.textContent="▣"}else if(t=="E"){d.classList.add("energy");d.textContent="⚡"}else if(t=="P"){d.classList.add("portal");d.textContent="P"}else if(x==c.x&&y==c.y){d.classList.add("core");d.textContent="CORE"}if(x==p.x&&y==p.y){d.className="cell virusCell";d.innerHTML='<div class="orb"><div class="ra"></div><div class="rb"></div><div class="co"></div><div class="sh"></div></div>'}board.appendChild(d)}}
+function sfx(f=210){try{let a=ctx(),o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.09,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.16);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch(e){}}
+function updateBlocks(){let L=chapters[ch].levels[lv];blocks.forEach(b=>{let nx=b.x+(b.axis=="x"?b.dir:0),ny=b.y+(b.axis=="y"?b.dir:0),blocked=!L.g[ny]||L.g[ny][nx]===undefined||L.g[ny][nx]=="#"||dead.has(nx+","+ny)||(p.x==nx&&p.y==ny)||blocks.some(o=>o!==b&&o.x==nx&&o.y==ny);if(blocked){b.dir*=-1;nx=b.x+(b.axis=="x"?b.dir:0);ny=b.y+(b.axis=="y"?b.dir:0)}if(L.g[ny]&&L.g[ny][nx]!==undefined&&L.g[ny][nx]!="#"&&!dead.has(nx+","+ny)&&!(p.x==nx&&p.y==ny)&&!blocks.some(o=>o!==b&&o.x==nx&&o.y==ny)){b.x=nx;b.y=ny}})}
+function usePortal(x,y){let a=portals.findIndex(q=>q.x==x&&q.y==y);if(a<0||portals.length<2)return null;let b=portals[(a+1)%portals.length];if(dead.has(b.x+","+b.y)||blocks.some(o=>o.x==b.x&&o.y==b.y))return null;return b}
+function tap(x,y){if(over)return;if(!valid(x,y)){msg.textContent="Nodo non raggiungibile.";sfx(90);return}let L=chapters[ch].levels[lv],tile=L.g[y][x];dead.add(p.x+","+p.y);p={x,y};en--;if(tile=="E"){en+=2;gain+=2;msg.textContent="+2"}else msg.textContent="";if(tile=="P"){let q=usePortal(x,y);if(q){p={x:q.x,y:q.y};x=p.x;y=p.y;msg.textContent="PORTAL JUMP";sfx(440)}}last=x+","+y;sfx(210);updateBlocks();if(x==c.x&&y==c.y){over=true;if(en==0){let t=Math.floor((Date.now()-chapterStart)/1000);totalTime=t;msg.textContent="LEVEL COMPLETE — "+t+"s";sfx(650);setTimeout(()=>{if(lv<chapters[ch].levels.length-1){lv++;load()}else finish()},1000)}else{msg.textContent="Devi arrivare con 00";sfx(80)}}else if(en<=0){over=true;msg.textContent="VX-01 TERMINATED";sfx(80)}else if(!hasMoves()){over=true;msg.textContent="VX-01 TRAPPED";sfx(80)}draw()}
+function finish(){lastChapter=ch;if(ch+1>=unlocked&&unlocked<chapters.length){unlocked=ch+2;localStorage.ce_unlocked=unlocked}game.classList.add("hidden");complete.classList.remove("hidden");completeCity.textContent="RETE DI "+chapters[ch].name+" VIOLATA";let score=Math.max(1000-totalTime*8+gain*10,100);stats.innerHTML="Tempo totale: "+totalTime+"s<br><span class='score'>Punteggio: "+score+"</span><br>Energia raccolta: "+gain;continueBtn.textContent=ch<chapters.length-1?"CONTINUA → "+chapters[ch+1].name:"MENU"}
+function continueNext(){lastChapter<chapters.length-1?startChapter(lastChapter+1):showMenu()}function restart(){load()}function resetSave(){localStorage.removeItem("ce_unlocked");unlocked=1;drawMenu()}
+drawMenu();setTimeout(()=>startMusic(),700);if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+</script>
+<script>
+(function(){
+  let played=false;
+  function cgIntroSound(){
+    if(played) return; played=true;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      const ctx=new AC();
+      function beep(start,freq,dur,type,vol){
+        const osc=ctx.createOscillator(), gain=ctx.createGain();
+        osc.type=type||"square";
+        osc.frequency.setValueAtTime(freq,ctx.currentTime+start);
+        gain.gain.setValueAtTime(0,ctx.currentTime+start);
+        gain.gain.linearRampToValueAtTime(vol||0.04,ctx.currentTime+start+0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+start+dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime+start); osc.stop(ctx.currentTime+start+dur+0.03);
+      }
+      beep(0.00,620,.07,"square",.035);
+      beep(0.16,760,.07,"square",.035);
+      beep(0.32,980,.16,"square",.045);
+    }catch(e){}
+  }
+  document.addEventListener("click",cgIntroSound,{once:true});
+  document.addEventListener("touchstart",cgIntroSound,{once:true});
+})();
+</script>
+
+</body></html>
